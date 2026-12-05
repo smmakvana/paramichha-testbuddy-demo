@@ -36,11 +36,11 @@ The two modules differ only in how the rules are enforced:
 mvn test
 ```
 
-The build is **expected to fail** on the first run. Each module has two `testReturnsResult` tests, for `shippingCost()`
+The committed tests are expected to fail until you supply the missing assertions. Each module has two `testReturnsResult` tests, for `shippingCost()`
 and `isExpress()`, that fail with a `TODO` message. TestBuddy cannot know the correct result of a method, so it leaves
 the expectation for you to write. Until you do, the test fails and never passes silently.
 
-To see one pass, replace the TODO in `ShipmentMethodShippingCostTest` with the expected value. The fixture is
+To see one pass, replace the shipping-cost TODO in the module's `ShipmentTest.java` with the expected value. The fixture is
 `new Shipment(1.5d, 15, 1)`, so the cost is 1.5 × 2.5 × 99 / 100 = 3.7125:
 
 ```java
